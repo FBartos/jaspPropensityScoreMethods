@@ -13,6 +13,8 @@
   table$dependOn(c("method_dropdown", "treatment", "confounders","customFormula","caliper","caliperEnabled",
                    "distance_dropdown","ratio", "replacement", "distance"))
   table$setExpectedSize(nrow(df), length(colnames(df)))
+  # Binary covariates have a blank variance ratio in this numeric column.
+  table$setColTypes(list("Var. Ratio" = "number"))
   # Add all data
   table$addRows(df)
   jaspResults[["balanceTableBefore"]]=table
@@ -49,6 +51,7 @@
   table$dependOn(c("method_dropdown", "treatment", "confounders","customFormula","caliper","caliperEnabled",
                    "distance_dropdown","ratio", "replacement", "distance"))
   table$setExpectedSize(nrow(df), length(colnames(df)))
+  table$setColTypes(list("Var. Ratio" = "number"))
   # Add all data
   table$addRows(df)
   jaspResults[["SampleSizes"]]=table
